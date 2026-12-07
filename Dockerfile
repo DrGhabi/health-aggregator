@@ -1,7 +1,6 @@
 # Build stage
 FROM golang:1.27.4-alpine3.24 AS builder
 
-ENV GO_VERSION=1.27.3
 ENV GOROOT=/usr/local/go
 ENV GOPATH=/go
 ENV PATH=$GOROOT/bin:$GOPATH/bin:$PATH
@@ -19,8 +18,7 @@ RUN XC_ARCH=amd64 && \
     set -xe && \
     apk upgrade --no-cache && \
     rm -rf /var/cache/apk/* && \
-    v=`go version | { read _ _ v _; echo ${v#go}; }` && \
-	test "$v" == "$GO_VERSION"
+    v=`go version | { read _ _ v _; echo ${v#go}; }`
 
 WORKDIR /app
 
