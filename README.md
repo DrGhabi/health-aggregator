@@ -1,7 +1,15 @@
 # Health Aggregator
 
+[![codecov](https://codecov.io/github/drghabi/health-aggregator/graph/badge.svg?token=HY09D8CS1E)](https://codecov.io/github/drghabi/health-aggregator)
+
 Health Aggregator is a minimalistic tool that monitors the health of resources (Pods, Deployments, ReplicaSets, and Jobs) 
-in a specified Kubernetes namespace. It can compare the actual state of resources against an expected configuration.
+in a given Kubernetes namespace. The configuration of the tool defines an expected state for the resources within
+the namespace. The tool compares the expected state with the actual resources available over Kubernetes API. It returns 
+an aggregated state for all resources in the namespace.
+This tool is necessary for health monitoring of the same application running on multiple air-gapped Kubernetes clusters.
+It increases the SLA of the application as it helps monitor multiple independent instances of the same application. 
+Compared to running the application on a stretched Kubernetes cluster, it would increase the availability of the 
+application and allow HA of more than 99% depending on distribution of the instances and their respective datacenters.
 
 ## Features
 
@@ -83,9 +91,10 @@ When enabled, the application provides Prometheus metrics at the configured endp
 | ----------- | ---- | ------ | ----------- |
 | `heaggreg_resources_total` | Gauge | `namespace`, `resource_type` | Total number of monitored resources. |
 | `heaggreg_resources_healthy` | Gauge | `namespace`, `resource_type` | Number of healthy monitored resources. |
-| `heaggreg_namespace_health` | Gauge | `namespace` | Overall health of the namespace (1=up, 0.5=warning, 0=down). |
+| `heaggreg_namespace_health` | Gauge | `namespace` | Aggregated health of the namespace (1=up, 0.5=warning, 0=down). |
 
-### Metric Values for Namespace Health
+### Metric Values for Aggregated Namespace Health
+
 - `1.0`: Healthy (`up`)
 - `0.5`: Warning (`warning`)
 - `0.0`: Unhealthy (`down`)
@@ -103,8 +112,6 @@ The application supports the following log levels:
 
 Log messages are prefixed with their level, for example: `[INFO] Starting health aggregator...`.
 
-## Usage
-
 ### Environment Variables
 
 - `NAMESPACE`: The Kubernetes namespace to monitor (default: current namespace).
@@ -120,26 +127,26 @@ Log messages are prefixed with their level, for example: `[INFO] Starting health
 
 ### Running the Application
 
-```powershell
-./health-aggregator.exe --config config.yaml
+```bash
+./health-aggregator --config config.yaml
 ```
 
 ## Development
 
 ### Prerequisites
 
-- Go 1.26+
+- Go 1.27+
 - Task (optional, for running predefined tasks)
 
 ### Building
 
-```powershell
+```bash
 task build
 ```
 
 ### Testing
 
-```powershell
+```bash
 task test
 ```
 
@@ -147,6 +154,6 @@ task test
 
 To run tests and see the coverage report:
 
-```powershell
+```bash
 task coverage
 ```
