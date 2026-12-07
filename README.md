@@ -157,3 +157,20 @@ To run tests and see the coverage report:
 ```bash
 task coverage
 ```
+
+### Dependencies
+
+Update dependencies:
+
+~~~bash
+# simple
+go get -u ./...
+go mod tidy
+
+# or
+go install github.com/vc60er/deptree@latest
+go mod graph > graphfile.txt
+deptree -graph=graphfile.txt
+go list -mod=mod -u -m -json all > upgradefile.txt
+deptree -graph=graphfile.txt -upgrade=upgradefile.txt
+~~~
